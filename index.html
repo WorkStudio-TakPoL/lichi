@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личи, студия маникюра во Владимире (демо-версия сайта)</title>
+<meta name="description" content="Демо-версия сайта студии «Личи»: палитра цветов, цены на маникюр, брови и ресницы, запись онлайн.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://workstudio-takpol.github.io/lichi/">
+<meta property="og:title" content="Личи, студия маникюра во Владимире">
+<meta property="og:description" content="Демо-версия сайта: палитра цветов, цены на маникюр, брови и ресницы, запись онлайн">
+<meta property="og:image" content="https://workstudio-takpol.github.io/lichi/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12302e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2312302e'/%3E%3Cpath d='M10 27V13c0-6 3-9 6-9s6 3 6 9v14z' fill='%23c9384a'/%3E%3Cpath d='M13 21v-8c0-3 1-5 2-6' stroke='%23fff' stroke-width='1.500' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/poiret-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@property --pick{syntax:'<color>';inherits:true;initial-value:#c9384a}
+@font-face{font-family:Poiret;font-display:swap;src:url(assets/poiret-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Poiret;font-display:swap;src:url(assets/poiret-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Text;font-weight:200 1000;font-display:swap;src:url(assets/text-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Text;font-weight:200 1000;font-display:swap;src:url(assets/text-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--teal:#12302e;--teal-2:#1d4643;--blush:#f3d8d0;--milk:#fcf3ef;--ink:#12302e;--soft:#4c6461;--on:#fff;--pad:clamp(20px,4.6vw,80px);--e:cubic-bezier(.22,1,.36,1);transition:--pick .7s var(--e)}
+*{box-sizing:border-box;margin:0}ul{list-style:none;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--milk);color:var(--ink);font:400 1.0625rem/1.55 Text,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}canvas.on{opacity:1}
+h2{font:400 clamp(3rem,7.4vw,7.2rem)/1 Poiret,sans-serif;letter-spacing:-.03em}
+.demo{background:#0b2120;color:#b9d0cc;font-size:.875rem;line-height:1.4;padding:8px var(--pad);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:26px;background:var(--pick);color:var(--on);font-weight:700;text-decoration:none;text-align:center;transition:transform .12s var(--e),filter .15s var(--e)}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn.w{background:var(--blush);color:var(--ink)}
+
+.hero{position:relative;height:calc(100svh - 36px);min-height:640px;overflow:hidden;color:var(--blush);background:linear-gradient(color-mix(in oklab,var(--teal-2) 95%,var(--pick)),color-mix(in oklab,var(--teal) 95%,var(--pick)));touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.hero.grab{cursor:grabbing}
+.hero header{position:relative;z-index:3;display:flex;align-items:center;gap:32px;padding:16px var(--pad)}.hero header a{text-decoration:none;padding:12px 0;font-weight:600}.hero nav{display:flex;gap:28px;margin-right:auto}.hero nav a:hover{text-decoration:underline;text-underline-offset:.4em}
+.lead{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:24px 48px;padding:0 var(--pad);pointer-events:none}.lead a{pointer-events:auto}
+h1{font:400 min(20vw,38vh)/.74 Poiret,sans-serif;letter-spacing:-.05em;padding-bottom:.12em}
+.lead>div{max-width:340px;padding-top:12px}.lead p{font-size:1.125rem;margin-bottom:16px}.state{display:block;margin-top:12px;font-weight:600}
+.panel{position:absolute;z-index:3;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:16px 32px;align-items:end;padding:96px var(--pad) 28px;background:linear-gradient(transparent,color-mix(in oklab,var(--teal) 95%,var(--pick)) 62%);pointer-events:none}.panel>*{pointer-events:auto}
+#cname{font:400 clamp(2.2rem,4vw,3.6rem)/1 Poiret,sans-serif;letter-spacing:-.02em}
+#dots{display:flex;gap:0;grid-column:2}#dots button{width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:12px}#dots button::before{content:"";width:18px;height:28px;border-radius:9px 9px 5px 5px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transition:transform .25s var(--e)}#dots button[aria-checked=true]::before{transform:translateY(-6px) scale(1.25)}#dots button:hover::before{transform:translateY(-3px)}
+.right{display:flex;gap:16px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+#shapes{display:flex;gap:4px;padding:4px;border-radius:26px;background:rgba(243,216,208,.12)}#shapes button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:none;color:inherit;font:600 1rem/1 Text,sans-serif;cursor:pointer}#shapes button[aria-pressed=true]{background:var(--blush);color:var(--ink)}
+
+.in{height:300vh;background:var(--blush)}.pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;overflow:hidden}
+.fr{position:relative;height:100%}.pin>div:last-child{padding-right:var(--pad)}.pin h2{font-size:clamp(2.6rem,5.4vw,5.2rem);margin-bottom:28px}
+.pin li{padding:14px 0;border-top:1px solid rgba(18,48,46,.22);font-size:1.0625rem;color:#35504d}.pin li b{display:block;font-size:1.3rem;font-weight:600;color:var(--ink);line-height:1.3}
+
+.price{padding:clamp(80px,14vh,160px) var(--pad)}
+.price-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(32px,6vh,72px)}
+#stroke{width:100%;height:clamp(90px,12vw,170px);overflow:visible}#stroke path{fill:none;stroke-linecap:round}
+#lvl{display:flex;gap:4px;padding:4px;border-radius:26px;background:var(--blush)}#lvl button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:none;color:inherit;font:600 1rem/1 Text,sans-serif;cursor:pointer}#lvl button[aria-pressed=true]{background:var(--teal);color:var(--blush)}
+.big li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:clamp(20px,3.4vh,36px) 0;font:400 clamp(1.7rem,3.9vw,3.7rem)/1.1 Poiret,sans-serif;letter-spacing:-.02em}.big li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--ink);transform:scaleX(var(--l,1));transform-origin:0 0}.big b{font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,7vw,120px);margin-top:clamp(56px,9vh,104px)}.more h3{font:400 2rem/1.1 Poiret,sans-serif;margin-bottom:16px}.more li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:12px 0;border-top:1px solid rgba(18,48,46,.18);font-weight:600}.more li span{font-weight:400;color:var(--soft);font-size:.9375rem;grid-column:1}.more b{white-space:nowrap}
+
+.say{padding:0 var(--pad) clamp(96px,16vh,184px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px clamp(40px,9vw,152px);align-items:end}
+.say strong{font:400 clamp(9rem,25vw,25rem)/.7 Poiret,sans-serif;letter-spacing:-.08em}.say p{max-width:46ch;font-size:1.125rem}.say dl{margin:28px 0 12px}.say dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(18,48,46,.18)}.say dd{margin:0;font-weight:600}
+.txt{display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:.3em}
+
+.where{background:var(--teal);color:var(--blush);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px clamp(32px,6vw,96px);padding:clamp(72px,12vh,136px) var(--pad)}
+address{font-style:normal;display:grid;gap:8px;margin:28px 0 24px;font-size:1.125rem}address b{font-size:1.5rem;font-weight:600;line-height:1.3}address a{padding:11px 0;font-weight:700;justify-self:start}.act{display:flex;flex-wrap:wrap;gap:8px}
+.map{position:relative;min-height:480px;border-radius:16px;overflow:hidden;background:#dfe9e6}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{background:#0b2120;color:#b9d0cc;font-size:.9375rem;padding:32px var(--pad)}footer p{max-width:72ch}.bar{display:none}
+@media(max-width:1180px){.panel{grid-template-columns:1fr auto}#dots{grid-column:1/-1;grid-row:1;justify-content:space-between}#dots button{flex:1;max-width:48px}}
+@media(max-width:900px){
+ .hero header{justify-content:flex-end}.hero nav{display:none}
+ .hero{min-height:720px}.lead{display:block;position:static}h1{font-size:40vw;line-height:.7;margin-top:-12px}.lead h1,.lead p,.lead .state{position:relative;z-index:1}.lead>div{max-width:none;padding-top:12px}.lead p{margin-bottom:0;font-size:min(1.0625rem,4.35vw);max-width:none}.lead .state{margin-top:4px}
+ .lead .btn{position:absolute;z-index:4;left:var(--pad);bottom:16px;width:calc(50% - var(--pad) - 4px);padding:8px}
+ .panel{grid-template-columns:minmax(0,1fr);padding:88px var(--pad) 16px;gap:8px}#cname{text-align:center;grid-row:1}#dots{grid-row:2}.lg{display:none}.right{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shapes{grid-column:1/-1}#shapes button{flex:1;padding:0 8px}.right .btn{grid-column:2;padding:8px}
+ .in{height:270vh}.pin{grid-template-columns:minmax(0,1fr);grid-template-rows:44% 56%;align-items:start}.pin>div:last-child{padding:0 var(--pad)}.pin h2{margin-bottom:12px}.pin li{padding:8px 0;font-size:.9375rem;line-height:1.4}.pin li b{font-size:1.0625rem}
+ .price-h{grid-template-columns:auto minmax(0,1fr)}#lvl{grid-column:1/-1}#lvl button{flex:1 1 auto;padding:0 12px;white-space:nowrap}.big li{flex-wrap:wrap;gap:0 16px;justify-content:space-between}.more,.say,.where{grid-template-columns:minmax(0,1fr)}.say strong{font-size:52vw}
+ .map{min-height:400px}
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--teal);color:var(--blush);transform:translateY(110%);transition:transform .3s var(--e);padding-bottom:env(safe-area-inset-bottom)}.bar[data-on=true]{transform:none}.bar a{display:grid;place-items:center;min-height:60px;font-weight:700;text-decoration:none}.bar a+a{background:var(--pick);color:var(--on)}footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:root{transition:none!important}.in{height:auto}.pin{position:relative;height:auto;min-height:100svh}.fr{min-height:44vh}}
+.no3d .in{height:auto}.no3d .pin{position:static;height:auto;grid-template:none/minmax(0,1fr);padding:clamp(64px,11vh,120px) 0}.no3d .fr{display:none}.no3d .pin>div:last-child{padding:0 var(--pad)}
+@media(min-width:561px) and (max-width:900px){.lead{display:flex}h1{font-size:min(25vw,30svh);margin-top:0;flex:none;white-space:nowrap}.lead>div{max-width:290px;padding-top:8px}}
+main{overflow-x:clip}
+@media(min-width:901px) and (max-height:700px){.hero{min-height:560px}.panel{padding-bottom:16px}}
+@media(max-width:560px) and (max-height:860px){.hero{min-height:560px}.hero header{padding:4px var(--pad)}h1{font-size:31vw}.panel{padding-top:64px;gap:6px}}
+@media(max-width:560px){.hero{height:calc(100svh - 56px)}#dots{flex-wrap:wrap;justify-content:center;gap:2px 0}#dots button{flex:0 0 12.5%;min-width:0;max-width:none;height:38px}#dots button::before{width:16px;height:26px}}
+</style>
+</head>
+<body>
+<p class="demo">Демо-версия, это неофициальный сайт. Цены и часы взяты с Яндекс Карт</p>
+<main>
+<div class="hero" data-hero>
+  <canvas id="nails" aria-hidden="true"></canvas>
+  <header><nav aria-label="Разделы"><a href="#in">Студия</a><a href="#price">Цены</a><a href="#where">Адрес</a></nav><a href="tel:+79300322035">+7 930 032-20-35</a></header>
+  <div class="lead">
+    <h1>личи</h1>
+    <div><p>Студия маникюра на&nbsp;улице <span style="white-space:nowrap">850-летия</span> во&nbsp;Владимире. Ногти, брови и&nbsp;ресницы</p><a class="btn w" href="https://n607913.yclients.ru/" target="_blank" rel="noopener">Записаться<span class="lg">&nbsp;онлайн</span></a><span class="state" data-status></span></div>
+  </div>
+  <div class="panel">
+    <div id="cname" aria-live="polite">Личи</div>
+    <div id="dots" role="radiogroup" aria-label="Цвет лака"></div>
+    <div class="right"><div id="shapes" role="group" aria-label="Форма ногтей"><button type="button" data-s="oval" aria-pressed="true">Овал</button><button type="button" data-s="square" aria-pressed="false">Квадрат</button><button type="button" data-s="almond" aria-pressed="false">Миндаль</button></div><a class="btn" id="ask" href="https://wa.me/79300322035" target="_blank" rel="noopener">Хочу такие</a></div>
+  </div>
+</div>
+
+<section class="in" id="in">
+  <div class="pin">
+    <div class="fr" aria-hidden="true"><canvas id="fruit"></canvas></div>
+    <div><h2>Что внутри</h2><ul>
+      <li><b>Чай или кофе</b>Предложат, пока мастер работает</li>
+      <li><b>Можно с&nbsp;собакой</b>Если она ростом до&nbsp;35&nbsp;см</li>
+      <li><b>Мужской маникюр и&nbsp;педикюр</b>Тоже делаем</li>
+      <li><b>Подарочные сертификаты</b>Спросите у&nbsp;администратора</li>
+      <li><b>Парковка и&nbsp;Wi-Fi</b>Есть и&nbsp;то, и&nbsp;другое</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="price-h">
+    <h2>Цены</h2>
+    <svg id="stroke" viewBox="0 0 700 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="lvl" role="group" aria-label="Уровень мастера"><button type="button" data-l="0" aria-pressed="true">Базовый мастер</button><button type="button" data-l="1" aria-pressed="false">Топ-мастер</button></div>
+  </div>
+  <ul class="big">
+    <li>Маникюр и&nbsp;гель-лак<b data-p="2000,2200">2 000 ₽</b></li>
+    <li>Маникюр и&nbsp;покрытие гелем<b data-p="2300,2500">2 300 ₽</b></li>
+    <li>Smart-педикюр и&nbsp;гель-лак<b data-p="2600,2800">2 600 ₽</b></li>
+  </ul>
+  <div class="more">
+    <div><h3>Ещё для ногтей</h3><ul><li>Наращивание ногтей<b>2 900 ₽</b><span>Комбинированный маникюр входит в&nbsp;стоимость</span></li><li>Экспресс-педикюр и гель-лак<b>2 100 ₽</b></li><li>Японский маникюр<b>1 700 ₽</b><span>Уход, который укрепляет ногтевую пластину</span></li><li>Маникюр без покрытия<b>1 200 ₽</b></li></ul></div>
+    <div><h3>Брови и&nbsp;ресницы</h3><ul><li>Ламинирование ресниц<b>2 000 ₽</b></li><li>Ламинирование бровей<b>1 900 ₽</b><span>Вместе с&nbsp;коррекцией и&nbsp;окрашиванием</span></li><li>Оформление бровей<b>1 400 ₽</b><span>Коррекция и&nbsp;окрашивание краской</span></li></ul></div>
+  </div>
+</section>
+
+<section class="say">
+  <strong>4,9</strong>
+  <div>
+    <p>Рейтинг на&nbsp;Яндекс Картах по&nbsp;334&nbsp;оценкам. Награда «Хорошее место&nbsp;2026». О&nbsp;чём гости чаще всего пишут хорошее:</p>
+    <dl><div><dt>Атмосфера</dt><dd>47 из 49 упоминаний</dd></div><div><dt>Расположение</dt><dd>19 из 19</dd></div><div><dt>Интерьер</dt><dd>18 из 19</dd></div><div><dt>Компетентность мастеров</dt><dd>40 из 45</dd></div></dl>
+    <a class="txt" href="https://yandex.ru/maps/org/197954695538/reviews/" target="_blank" rel="noopener">Читать все отзывы на Яндекс Картах</a>
+  </div>
+</section>
+
+<section class="where" id="where">
+  <div>
+    <h2>Как нас найти</h2>
+    <address><b>Владимир, улица <span style="white-space:nowrap">850-летия, 4</span></b><span>Каждый день с 10:00 до 21:00</span><a href="tel:+79300322035">+7 930 032-20-35</a></address>
+    <div class="act"><a class="btn" href="https://yandex.ru/maps/org/197954695538/" target="_blank" rel="noopener">Построить маршрут</a><a class="btn w" href="https://wa.me/79300322035" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+  </div>
+  <div class="map" data-map="https://yandex.ru/map-widget/v1/?ll=40.382005%2C56.14793&mode=search&oid=197954695538&ol=biz&z=17"></div>
+</section>
+</main>
+<footer><p>Демо-сайт подготовил Арсений, чтобы показать, как может выглядеть сайт студии. Он не принадлежит «Личи» и скрыт от поисковиков. Цвета в палитре даны для примера</p></footer>
+<div class="bar" data-bar><a href="tel:+79300322035">Позвонить</a><a href="https://n607913.yclients.ru/" target="_blank" rel="noopener">Записаться</a></div>
+<script defer src="assets/app.js"></script>
+</body>
+</html>
